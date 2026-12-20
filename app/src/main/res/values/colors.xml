@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="brand_primary">#1E3A8A</color>
-    <color name="brand_dark">#0B132B</color>
-    <color name="brand_accent">#0284C7</color>
-    <color name="brand_green">#16A34A</color>
-    <color name="bg_light">#EFF6FF</color>
+    <color name="brand_primary">#D4AF37</color>
+    <color name="brand_dark">#051610</color>
+    <color name="brand_accent">#F0D788</color>
+    <color name="brand_green">#56C288</color>
+    <color name="bg_light">#0A261C</color>
+    <color name="ic_launcher_background">#051610</color>
 </resources>

@@ -2,7 +2,7 @@
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg_light">
+    android:background="@color/brand_dark">
 
     <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
         android:id="@+id/swipe_refresh"
@@ -30,24 +30,24 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="EduDesk Parents"
-            android:textColor="#FDE047"
-            android:textSize="24sp"
+            android:text="👑 SHAHPURA EATS"
+            android:textColor="#F0D788"
+            android:textSize="26sp"
             android:textStyle="bold" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
+            android:layout_marginTop="8dp"
             android:gravity="center"
-            android:text="Live Student Attendance, Marks, Homework &amp; Fees"
-            android:textColor="#DBEAFE"
+            android:text="Fresh Food Delivered Across Shahpura (Bhilwara)"
+            android:textColor="#A6BCB1"
             android:textSize="13sp" />
 
         <ProgressBar
             android:layout_width="38dp"
             android:layout_height="38dp"
-            android:layout_marginTop="20dp"
+            android:layout_marginTop="22dp"
             android:indeterminate="true" />
     </LinearLayout>
 
@@ -56,7 +56,7 @@
         android:id="@+id/offline_overlay"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@color/bg_light"
+        android:background="@color/brand_dark"
         android:gravity="center"
         android:orientation="vertical"
         android:padding="28dp"
@@ -66,7 +66,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Internet Connection Check Karein"
-            android:textColor="@color/brand_primary"
+            android:textColor="@color/brand_accent"
             android:textSize="20sp"
             android:textStyle="bold" />
 
@@ -76,8 +76,8 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:gravity="center"
-            android:text="EduDesk Parents cloud se connect nahi ho paaya. Mobile data / Wi-Fi ON karke Retry dabayein."
-            android:textColor="#475569"
+            android:text="Shahpura Eats server se connect nahi ho paaya. Mobile data / Wi-Fi ON karke Retry dabayein."
+            android:textColor="#A6BCB1"
             android:textSize="14sp" />
 
         <Button
@@ -85,12 +85,12 @@
             android:layout_width="wrap_content"
             android:layout_height="46dp"
             android:layout_marginTop="18dp"
-            android:background="@color/brand_green"
+            android:background="@color/brand_primary"
             android:paddingStart="24dp"
             android:paddingEnd="24dp"
             android:text="Retry Connection"
             android:textAllCaps="false"
-            android:textColor="#FFFFFF"
+            android:textColor="#051610"
             android:textStyle="bold" />
     </LinearLayout>
 
