@@ -1,8 +1,8 @@
-name: Build Shahpura Eats APK & Play Store AAB (Free)
+name: Build Shahpura Eats Partner APK & AAB (Free)
 
 on:
   push:
-    branches: [ main, master ]
+    branches: [ partner ]
   workflow_dispatch:
 
 jobs:
@@ -57,17 +57,17 @@ jobs:
           EDUDESK_KEY_PASS: ${{ secrets.SHAHPURA_KEY_PASS || 'shahpura2026' }}
         run: gradle assembleRelease bundleRelease --no-daemon
 
-      - name: Package Shahpura-Eats.apk & Shahpura-Eats-PlayStore.aab
+      - name: Package Shahpura-Eats-Partner.apk & Shahpura-Eats-Partner-PlayStore.aab
         run: |
           mkdir -p dist
-          cp app/build/outputs/apk/release/app-release.apk dist/Shahpura-Eats.apk
-          cp app/build/outputs/bundle/release/app-release.aab dist/Shahpura-Eats-PlayStore.aab
+          cp app/build/outputs/apk/release/app-release.apk dist/Shahpura-Eats-Partner.apk
+          cp app/build/outputs/bundle/release/app-release.aab dist/Shahpura-Eats-Partner-PlayStore.aab
 
-      - name: Upload Shahpura Eats APK & AAB Artifact
+      - name: Upload Shahpura Eats Partner APK & AAB Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Shahpura-Eats-APK-and-AAB
+          name: Shahpura-Eats-Partner-APK-and-AAB
           path: |
-            dist/Shahpura-Eats.apk
-            dist/Shahpura-Eats-PlayStore.aab
+            dist/Shahpura-Eats-Partner.apk
+            dist/Shahpura-Eats-Partner-PlayStore.aab
           retention-days: 90

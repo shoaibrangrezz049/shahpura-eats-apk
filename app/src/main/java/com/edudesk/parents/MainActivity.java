@@ -41,8 +41,8 @@ import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
 public class MainActivity extends AppCompatActivity {
 
-    private static final String PARENTS_HOME_URL = "https://shahpura-eats.vercel.app/?source=apk";
-    private static final String ALLOWED_HOST = "shahpura-eats.vercel.app";
+    private static final String PARENTS_HOME_URL = "https://shahpura-eats-partner.vercel.app/?source=apk";
+    private static final String ALLOWED_HOST = "shahpura-eats-partner.vercel.app";
 
     private WebView webView;
     private SwipeRefreshLayout swipeRefresh;

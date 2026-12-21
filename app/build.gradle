@@ -7,7 +7,7 @@ android {
     compileSdk 34
 
     defaultConfig {
-        applicationId "com.shahpuraeats.app"
+        applicationId "com.shahpuraeats.partner"
         minSdk 24
         targetSdk 34
         versionCode 1
