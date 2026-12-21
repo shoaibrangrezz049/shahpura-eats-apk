@@ -1,11 +1,17 @@
 package com.edudesk.parents;
 
+import android.Manifest;
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.Dialog;
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
 import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.net.ConnectivityManager;
 import android.net.Network;
 import android.net.NetworkCapabilities;
@@ -43,6 +49,7 @@ public class MainActivity extends AppCompatActivity {
 
     private static final String PARENTS_HOME_URL = "https://shahpura-eats.vercel.app/?source=apk";
     private static final String ALLOWED_HOST = "shahpura-eats.vercel.app";
+    private static final String OFFER_CHANNEL_ID = "offers_channel";
 
     private WebView webView;
     private SwipeRefreshLayout swipeRefresh;
@@ -77,6 +84,10 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+        createOfferNotificationChannel();
+        if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 102);
+        }
 
         swipeRefresh = findViewById(R.id.swipe_refresh);
         webView = findViewById(R.id.webview);
@@ -178,6 +189,7 @@ public class MainActivity extends AppCompatActivity {
         CookieManager.getInstance().setAcceptThirdPartyCookies(target, true);
 
         target.addJavascriptInterface(new PrintJsBridge(target), "AndroidPrintBridge");
+        target.addJavascriptInterface(new CustomerNotifyBridge(), "AndroidCustomer");
 
         target.setWebViewClient(new WebViewClient() {
             @Override
@@ -365,6 +377,50 @@ public class MainActivity extends AppCompatActivity {
         String jobName = "EduDesk_Parents_Document_" + System.currentTimeMillis();
         PrintDocumentAdapter adapter = target.createPrintDocumentAdapter(jobName);
         printManager.print(jobName, adapter, new PrintAttributes.Builder().build());
+    }
+
+    private void createOfferNotificationChannel() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            NotificationChannel channel = new NotificationChannel(
+                    OFFER_CHANNEL_ID,
+                    "Offers & Updates",
+                    NotificationManager.IMPORTANCE_HIGH
+            );
+            channel.setDescription("Food deals and order notifications from Shahpura Eats");
+            channel.enableVibration(true);
+            NotificationManager nm = getSystemService(NotificationManager.class);
+            if (nm != null) nm.createNotificationChannel(channel);
+        }
+    }
+
+    private void showOfferSystemNotification(String title, String body) {
+        NotificationManager nm = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
+        if (nm == null) return;
+        Intent intent = new Intent(this, MainActivity.class);
+        intent.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        PendingIntent pi = PendingIntent.getActivity(
+                this,
+                0,
+                intent,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
+        );
+        Notification.Builder builder = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
+                ? new Notification.Builder(this, OFFER_CHANNEL_ID)
+                : new Notification.Builder(this);
+        builder.setContentTitle(title)
+                .setContentText(body)
+                .setSmallIcon(R.mipmap.ic_launcher)
+                .setAutoCancel(true)
+                .setContentIntent(pi)
+                .setDefaults(Notification.DEFAULT_SOUND | Notification.DEFAULT_VIBRATE);
+        nm.notify((int) (System.currentTimeMillis() % 100000), builder.build());
+    }
+
+    private class CustomerNotifyBridge {
+        @JavascriptInterface
+        public void notifyOffer(String title, String body) {
+            runOnUiThread(() -> showOfferSystemNotification(title, body));
+        }
     }
 
     private class PrintJsBridge {
