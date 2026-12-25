@@ -8,6 +8,8 @@ on:
 jobs:
   build-shahpura-eats-app:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
 
     steps:
       - name: Checkout Project
@@ -71,3 +73,11 @@ jobs:
             dist/Shahpura-Eats.apk
             dist/Shahpura-Eats-PlayStore.aab
           retention-days: 90
+
+      - name: Publish Public APK Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0-latest
+          name: Shahpura Eats Customer APK (Latest)
+          files: |
+            dist/Shahpura-Eats.apk
