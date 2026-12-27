@@ -85,8 +85,15 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
         createOfferNotificationChannel();
+        java.util.List<String> perms = new java.util.ArrayList<>();
         if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
-            requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 102);
+            perms.add(Manifest.permission.POST_NOTIFICATIONS);
+        }
+        if (checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+            perms.add(Manifest.permission.ACCESS_FINE_LOCATION);
+        }
+        if (!perms.isEmpty()) {
+            requestPermissions(perms.toArray(new String[0]), 102);
         }
 
         swipeRefresh = findViewById(R.id.swipe_refresh);
@@ -115,6 +122,20 @@ public class MainActivity extends AppCompatActivity {
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
+                if (webView == null) {
+                    handleBrowserBack();
+                    return;
+                }
+                webView.evaluateJavascript(
+                    "typeof window.handleCustomerBack === 'function' && window.handleCustomerBack()",
+                    handled -> {
+                        if (!"true".equals(handled) && !isFinishing() && !isDestroyed()) {
+                            handleBrowserBack();
+                        }
+                    });
+            }
+
+            private void handleBrowserBack() {
                 if (webView != null && webView.canGoBack()) {
                     webView.goBack();
                 } else {
@@ -176,6 +197,7 @@ public class MainActivity extends AppCompatActivity {
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
         settings.setDatabaseEnabled(true);
+        settings.setGeolocationEnabled(true);
         settings.setUseWideViewPort(true);
         settings.setLoadWithOverviewMode(true);
         settings.setBuiltInZoomControls(isPopup);
@@ -232,6 +254,11 @@ public class MainActivity extends AppCompatActivity {
 
         if (!isPopup) {
             target.setWebChromeClient(new WebChromeClient() {
+                @Override
+                public void onGeolocationPermissionsShowPrompt(String origin, android.webkit.GeolocationPermissions.Callback callback) {
+                    callback.invoke(origin, true, false);
+                }
+
                 @Override
                 public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> callback, FileChooserParams params) {
                     if (filePathCallback != null) {
@@ -417,6 +444,11 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private class CustomerNotifyBridge {
+        @JavascriptInterface
+        public void setHomePull(boolean active) {
+            runOnUiThread(() -> swipeRefresh.setEnabled(!active));
+        }
+
         @JavascriptInterface
         public void notifyOffer(String title, String body) {
             runOnUiThread(() -> showOfferSystemNotification(title, body));
